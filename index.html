@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground Games Around the World</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #2ecc71; --green-dark: #27ae60;
+  --blue: #3498db; --blue-dark: #2980b9;
+  --orange: #f39c12; --orange-dark: #e67e22;
+  --purple: #9b59b6; --purple-dark: #8e44ad;
+  --red: #e74c3c; --red-dark: #c0392b;
+  --teal: #1abc9c; --teal-dark: #16a085;
+  --bg: #f0f8ff; --card: #fff;
+  --text: #2c3e50; --light: #ecf0f1;
+  --shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+/* HEADER */
+.header{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:20px;text-align:center;position:relative;overflow:hidden;}
+.header::before{content:'⚽🎮🏃🌍';font-size:60px;opacity:0.1;position:absolute;top:-10px;right:10px;}
+.header h1{font-family:'Fredoka One',cursive;font-size:2em;text-shadow:2px 2px 4px rgba(0,0,0,0.3);}
+.header p{font-size:1em;opacity:0.9;margin-top:5px;}
+/* VI TOGGLE GLOBAL */
+.vi-toggle-global{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;background:#fff;border-bottom:3px solid #667eea;}
+.vi-toggle-global label{font-weight:700;font-size:0.95em;color:#667eea;}
+.toggle-switch{position:relative;width:52px;height:28px;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:28px;transition:.3s;}
+.slider:before{position:absolute;content:"";height:20px;width:20px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.3s;}
+input:checked + .slider{background:#667eea;}
+input:checked + .slider:before{transform:translateX(24px);}
+/* NAVIGATION */
+nav{background:#fff;border-bottom:3px solid var(--light);padding:0;display:flex;overflow-x:auto;gap:0;}
+nav a{padding:12px 16px;font-weight:700;font-size:0.85em;color:#666;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;transition:.2s;display:flex;align-items:center;gap:5px;}
+nav a:hover,nav a.active{color:#667eea;border-bottom-color:#667eea;background:#f8f0ff;}
+/* SECTIONS */
+.section{display:none;padding:20px;max-width:900px;margin:0 auto;}
+.section.active{display:block;}
+.part-title{font-family:'Fredoka One',cursive;font-size:1.5em;color:#667eea;margin-bottom:5px;display:flex;align-items:center;gap:10px;}
+.part-subtitle{color:#888;font-size:0.9em;margin-bottom:20px;}
+/* CARDS */
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);border-left:5px solid #667eea;}
+.card.green{border-left-color:var(--green);}
+.card.orange{border-left-color:var(--orange);}
+.card.purple{border-left-color:var(--purple);}
+.card.red{border-left-color:var(--red);}
+.card.teal{border-left-color:var(--teal);}
+/* PART 1 - KWL TABLE */
+.kwl-table{width:100%;border-collapse:collapse;margin-top:10px;}
+.kwl-table th{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:12px;text-align:center;font-family:'Fredoka One',cursive;font-size:1em;}
+.kwl-table th:nth-child(2){background:linear-gradient(135deg,#f39c12,#e67e22);}
+.kwl-table th:nth-child(3){background:linear-gradient(135deg,#2ecc71,#27ae60);}
+.kwl-table td{padding:8px;border:2px solid #e0e0e0;vertical-align:top;}
+.kwl-table textarea{width:100%;border:none;resize:vertical;font-family:'Nunito',sans-serif;font-size:0.9em;min-height:80px;padding:5px;background:transparent;outline:none;color:var(--text);}
+.kwl-item{display:flex;align-items:center;gap:8px;padding:4px 0;}
+.kwl-check{width:18px;height:18px;accent-color:#667eea;}
+/* NOTES BOX */
+.notes-box{background:linear-gradient(135deg,#fff9e6,#fff3cd);border:2px dashed var(--orange);border-radius:12px;padding:15px;margin-top:12px;}
+.notes-box h4{color:var(--orange-dark);font-family:'Fredoka One',cursive;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.notes-box ul{padding-left:18px;}
+.notes-box li{margin-bottom:5px;font-size:0.9em;line-height:1.5;}
+.vi-text{display:none;color:#9b59b6;font-style:italic;font-size:0.88em;margin-top:3px;}
+.show-vi .vi-text{display:block;}
+/* AUDIO PLAYER */
+.audio-btn{background:linear-gradient(135deg,#667eea,#764ba2);border:none;border-radius:50px;padding:6px 14px;color:#fff;font-size:0.82em;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.2s;margin:3px 2px;}
+.audio-btn:hover{transform:scale(1.05);box-shadow:0 3px 10px rgba(102,126,234,0.4);}
+.audio-btn.green{background:linear-gradient(135deg,#2ecc71,#27ae60);}
+.audio-btn.orange{background:linear-gradient(135deg,#f39c12,#e67e22);}
+.audio-btn.red{background:linear-gradient(135deg,#e74c3c,#c0392b);}
+/* PASSAGE */
+.passage-title{font-family:'Fredoka One',cursive;font-size:1.3em;color:#764ba2;margin:15px 0 8px;}
+.passage-para{line-height:1.9;font-size:0.95em;margin-bottom:14px;}
+.sentence-block{display:inline;}
+.sentence-block:hover{background:rgba(102,126,234,0.08);border-radius:4px;}
+/* CLICKABLE WORDS */
+.word-link{color:#667eea;cursor:pointer;font-weight:700;border-bottom:2px dotted #667eea;transition:.2s;white-space:nowrap;}
+.word-link:hover{color:#764ba2;background:rgba(102,126,234,0.1);border-radius:3px;}
+/* DICTIONARY POPUP */
+#dict-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;}
+#dict-overlay.show{display:flex;}
+#dict-box{background:#fff;border-radius:20px;padding:25px;max-width:380px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative;animation:popIn .3s ease;}
+@keyframes popIn{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+#dict-box h3{font-family:'Fredoka One',cursive;font-size:1.6em;color:#667eea;margin-bottom:4px;}
+.dict-pos{background:#667eea;color:#fff;border-radius:10px;padding:2px 10px;font-size:0.78em;font-weight:700;display:inline-block;margin-bottom:6px;}
+.dict-ipa{color:#888;font-size:0.9em;margin-bottom:8px;font-style:italic;}
+.dict-vi{color:#9b59b6;font-weight:700;font-size:1em;margin-bottom:10px;padding:8px;background:#f8f0ff;border-radius:8px;}
+.dict-img{width:100%;height:130px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:none;}
+.dict-close{position:absolute;top:12px;right:14px;background:#e74c3c;color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-size:1em;cursor:pointer;font-weight:700;}
+/* GRAMMAR NOTES */
+.grammar-btn{background:linear-gradient(135deg,#2ecc71,#27ae60);border:none;border-radius:50px;padding:6px 14px;color:#fff;font-size:0.82em;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.2s;margin:3px 2px;}
+.grammar-btn:hover{transform:scale(1.05);}
+.grammar-panel{display:none;background:linear-gradient(135deg,#f0fff4,#e8f8f5);border:2px solid #2ecc71;border-radius:12px;padding:15px;margin-top:8px;font-size:0.9em;}
+.grammar-panel.show{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+.grammar-panel h4{color:#27ae60;font-family:'Fredoka One',cursive;margin-bottom:8px;}
+.grammar-panel .example{background:#fff;border-left:3px solid #2ecc71;padding:5px 10px;margin:4px 0;border-radius:0 8px 8px 0;font-size:0.9em;}
+/* PART 3 - TRUE/FALSE */
+.tf-item{background:#fff;border-radius:12px;padding:15px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.tf-sentence{font-size:0.95em;margin-bottom:8px;line-height:1.5;}
+.tf-btns{display:flex;gap:8px;}
+.tf-btn{padding:7px 20px;border:2px solid;border-radius:50px;font-weight:700;font-size:0.85em;cursor:pointer;transition:.2s;}
+.tf-btn.true-btn{border-color:#2ecc71;color:#2ecc71;background:#fff;}
+.tf-btn.false-btn{border-color:#e74c3c;color:#e74c3c;background:#fff;}
+.tf-btn.selected-true{background:#2ecc71;color:#fff;}
+.tf-btn.selected-false{background:#e74c3c;color:#fff;}
+.tf-result{margin-top:6px;font-weight:700;font-size:0.88em;display:none;}
+.tf-result.correct{color:#27ae60;}
+.tf-result.wrong{color:#e74c3c;}
+/* PART 4 - ORDER ACTIVITY */
+.order-table{width:100%;border-collapse:collapse;margin:10px 0;}
+.order-table th{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:10px;text-align:center;font-family:'Fredoka One',cursive;}
+.order-table td{border:2px solid #e0e0e0;padding:10px;text-align:center;vertical-align:middle;}
+.order-table td:first-child{width:60px;font-family:'Fredoka One',cursive;font-size:1.1em;color:#667eea;}
+.order-input{width:100%;border:2px solid #ddd;border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:0.9em;outline:none;transition:.2s;}
+.order-input:focus{border-color:#667eea;}
+.order-input.correct{border-color:#2ecc71;background:#f0fff4;}
+.order-input.wrong{border-color:#e74c3c;background:#fff5f5;}
+.fixed-cell{color:var(--text);font-weight:600;font-size:0.9em;}
+.check-btn{background:linear-gradient(135deg,#667eea,#764ba2);border:none;border-radius:50px;padding:10px 24px;color:#fff;font-size:0.95em;font-weight:700;cursor:pointer;transition:.2s;margin-top:10px;}
+.check-btn:hover{transform:scale(1.05);}
+#order-result{margin-top:10px;font-weight:700;font-size:0.95em;padding:10px;border-radius:10px;display:none;}
+/* PART 5 - DRAG & DROP */
+.p5-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+.p5-picture{background:#f8f9fa;border-radius:12px;padding:15px;text-align:center;border:3px dashed #ddd;transition:.2s;}
+.p5-picture.dragover{border-color:#667eea;background:#f0f4ff;}
+.p5-picture.correct{border-color:#2ecc71;background:#f0fff4;}
+.p5-picture.wrong{border-color:#e74c3c;background:#fff5f5;}
+.p5-emoji{font-size:70px;margin-bottom:8px;display:block;}
+.p5-drop{min-height:36px;background:#fff;border:2px dashed #aaa;border-radius:8px;padding:5px;display:flex;align-items:center;justify-content:center;font-size:0.9em;color:#aaa;}
+.p5-drop.has-label{color:var(--text);font-weight:700;border-color:#667eea;background:#f0f4ff;}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;padding:15px;background:linear-gradient(135deg,#f8f0ff,#e8e0ff);border-radius:12px;margin-bottom:16px;}
+.draggable-word{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:8px 16px;border-radius:50px;font-weight:700;cursor:grab;user-select:none;transition:.2s;font-size:0.9em;}
+.draggable-word:hover{transform:scale(1.05);}
+.draggable-word.used{opacity:0.4;cursor:default;}
+/* PART 6 - ASK ANSWER */
+.qa-item{background:#fff;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.qa-question{font-weight:700;font-size:0.95em;color:#667eea;margin-bottom:8px;}
+.hint-btn{background:linear-gradient(135deg,#f39c12,#e67e22);border:none;border-radius:50px;padding:6px 14px;color:#fff;font-size:0.82em;font-weight:700;cursor:pointer;transition:.2s;margin-top:6px;}
+.hint-box{display:none;background:#fff9e6;border:2px dashed var(--orange);border-radius:10px;padding:10px;margin-top:8px;font-size:0.9em;}
+.hint-box.show{display:block;}
+/* RESULTS PANEL */
+.result-panel{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:16px;padding:20px;margin-top:16px;text-align:center;display:none;}
+.result-panel.show{display:block;}
+.result-panel .score{font-family:'Fredoka One',cursive;font-size:2.5em;}
+.result-panel p{font-size:0.95em;opacity:0.9;}
+/* BUTTONS */
+.btn-show-result{background:linear-gradient(135deg,#e74c3c,#c0392b);border:none;border-radius:50px;padding:10px 24px;color:#fff;font-size:0.95em;font-weight:700;cursor:pointer;transition:.2s;margin:8px 4px 0;}
+.btn-show-result:hover{transform:scale(1.05);}
+.btn-reset{background:linear-gradient(135deg,#95a5a6,#7f8c8d);border:none;border-radius:50px;padding:8px 18px;color:#fff;font-size:0.85em;font-weight:700;cursor:pointer;transition:.2s;margin:4px;}
+.btn-reset:hover{transform:scale(1.05);}
+/* GAME FLAG EMOJI */
+.game-flag{font-size:1.3em;}
+.game-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.game-header h3{font-family:'Fredoka One',cursive;font-size:1.2em;}
+/* RESPONSIVE */
+@media(max-width:600px){
+  .p5-container{grid-template-columns:1fr 1fr;}
+  .kwl-table{font-size:0.85em;}
+  nav a{padding:10px 10px;font-size:0.78em;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🌍 Playground Games Around the World</h1>
+  <p>Unit lesson • Interactive English Practice</p>
+</div>
+
+<!-- GLOBAL VI TOGGLE -->
+<div class="vi-toggle-global">
+  <label for="globalVi">🇻🇳 Hiển thị Tiếng Việt</label>
+  <label class="toggle-switch">
+    <input type="checkbox" id="globalVi" onchange="toggleViGlobal(this.checked)">
+    <span class="slider"></span>
+  </label>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="active" onclick="showPart(1,this)">📋 Part 1<br><small>KWL Chart</small></a>
+  <a href="#" onclick="showPart(2,this)">📖 Part 2<br><small>Read & Listen</small></a>
+  <a href="#" onclick="showPart(3,this)">✅ Part 3<br><small>What I Learned</small></a>
+  <a href="#" onclick="showPart(4,this)">🔢 Part 4<br><small>Order Events</small></a>
+  <a href="#" onclick="showPart(5,this)">🏷️ Part 5<br><small>Label Pictures</small></a>
+  <a href="#" onclick="showPart(6,this)">💬 Part 6<br><small>Ask & Answer</small></a>
+</nav>
+
+<!-- ============================================================ PART 1 -->
+<div class="section active" id="part1">
+  <div class="part-title">📋 Activity 1 – Look and Write</div>
+  <div class="part-subtitle">Look at the names of the playground games. What do you know? What would you like to know?</div>
+
+  <div class="card green">
+    <p style="font-weight:700;margin-bottom:10px;">The games in Activity 2: <strong>Statues</strong> (Greece) &nbsp;|&nbsp; <strong>Corre, Corre, La Guaraca</strong> (Chile) &nbsp;|&nbsp; <strong>Shadows</strong> (Ireland)</p>
+    <p>Complete <strong>Columns 1 and 2</strong> below. You will complete <strong>Column 3</strong> after reading! ✏️</p>
+    <div class="vi-text">Điền vào Cột 1 và 2 bên dưới. Bạn sẽ điền Cột 3 sau khi đọc bài!</div>
+  </div>
+
+  <div style="overflow-x:auto;">
+  <table class="kwl-table">
+    <tr>
+      <th>Game 🎮</th>
+      <th>1️⃣ Know<br><small>Điều tôi biết</small></th>
+      <th>2️⃣ Would Like to Know<br><small>Điều tôi muốn biết</small></th>
+      <th>3️⃣ Learned<br><small>Điều tôi học được</small></th>
+    </tr>
+    <tr>
+      <td style="font-weight:700;color:#764ba2;">🗿 Statues<br><small>(Greece)</small></td>
+      <td><textarea class="kwl-ta" placeholder="Write what you know..."></textarea></td>
+      <td><textarea class="kwl-ta" placeholder="Write what you'd like to know..."></textarea></td>
+      <td><textarea class="kwl-ta" id="learned1" placeholder="Complete after reading..." style="background:#f0fff4;"></textarea></td>
+    </tr>
+    <tr>
+      <td style="font-weight:700;color:#764ba2;">🤸 Corre La Guaraca<br><small>(Chile)</small></td>
+      <td><textarea class="kwl-ta" placeholder="Write what you know..."></textarea></td>
+      <td><textarea class="kwl-ta" placeholder="Write what you'd like to know..."></textarea></td>
+      <td><textarea class="kwl-ta" id="learned2" placeholder="Complete after reading..." style="background:#f0fff4;"></textarea></td>
+    </tr>
+    <tr>
+      <td style="font-weight:700;color:#764ba2;">🌑 Shadows<br><small>(Ireland)</small></td>
+      <td><textarea class="kwl-ta" placeholder="Write what you know..."></textarea></td>
+      <td><textarea class="kwl-ta" placeholder="Write what you'd like to know..."></textarea></td>
+      <td><textarea class="kwl-ta" id="learned3" placeholder="Complete after reading..." style="background:#f0fff4;"></textarea></td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="notes-box" style="margin-top:16px;">
+    <h4>📝 Hướng dẫn & Mục đích</h4>
+    <ul>
+      <li><strong>Cách thực hiện:</strong> Đọc tên các trò chơi → Viết vào Cột 1 (điều bạn đã biết) và Cột 2 (điều bạn muốn biết) → Sau khi đọc Part 2, điền Cột 3.</li>
+      <li><strong>Lý do:</strong> KWL chart giúp não bộ kích hoạt kiến thức cũ và đặt mục tiêu học tập, giúp ghi nhớ sâu hơn.</li>
+      <li><strong>Mục đích:</strong> Rèn kỹ năng viết, tư duy phản biện và so sánh kiến thức trước & sau khi đọc.</li>
+      <li><strong>Kiến thức tổng hợp:</strong> Playground games = trò chơi sân trường / ngoài trời. Mỗi quốc gia có trò chơi đặc trưng riêng.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ PART 2 -->
+<div class="section" id="part2">
+  <div class="part-title">📖 Activity 2 – Listen and Read</div>
+  <div class="part-subtitle">Read about playground games from around the world. Click on blue words to see the dictionary!</div>
+
+  <!-- TITLE -->
+  <div class="card" style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.6em;">Who Wants to Play?</div>
+        <div style="opacity:0.85;font-size:0.9em;">Ai muốn chơi không?</div>
+      </div>
+      <button class="audio-btn" onclick="playAudio('part2/1.wav',this)">▶ Audio</button>
+    </div>
+  </div>
+
+  <!-- INTRO PARAGRAPH -->
+  <div class="card">
+    <div class="passage-para" id="para-intro">
+      <span class="sentence-block">
+        <button class="audio-btn" onclick="playAudio('part2/2.wav',this)">▶</button>
+        Do you have <span class="word-link" onclick="showDict('favorite')">favorite</span> <span class="word-link" onclick="showDict('playground')">playground</span> <span class="word-link" onclick="showDict('games')">games</span>?
+        <div class="vi-text">Bạn có trò chơi sân trường yêu thích không?</div>
+      </span>
+      <span class="sentence-block">
+        <button class="audio-btn" onclick="playAudio('part2/3.wav',this)">▶</button>
+        <span class="word-link" onclick="showDict('which')">Which</span> do you like playing the best?
+        <div class="vi-text">Bạn thích chơi cái nào nhất?</div>
+      </span>
+      <span class="sentence-block">
+        <button class="audio-btn" onclick="playAudio('part2/4.wav',this)">▶</button>
+        <span class="word-link" onclick="showDict('maybe')">Maybe</span> you'd like to try <span class="word-link" onclick="showDict('one_of_these')">one of these</span> <span class="word-link" onclick="showDict('cool_games')">cool games</span> <span class="word-link" onclick="showDict('from')">from</span> around the world.
+        <div class="vi-text">Có lẽ bạn muốn thử một trong những trò chơi thú vị này từ khắp nơi trên thế giới.</div>
+      </span>
+    </div>
+
+    <!-- Grammar notes for intro -->
+    <button class="grammar-btn" onclick="toggleGrammar('g-intro')">🔍 Phân tích câu</button>
+    <div class="grammar-panel" id="g-intro">
+      <h4>📌 Do you have favorite playground games?</h4>
+      <p><strong>favorite playground games</strong> = cụm danh từ: <em>favorite</em> (adj) + <em>playground</em> (adj/n) + <em>games</em> (n)</p>
+      <div class="example">➡ my favorite food / your favorite song / his favorite sport</div>
+      <br>
+      <h4>📌 Maybe ở đầu câu</h4>
+      <p><strong>Maybe</strong> = Có lẽ → dùng ở đầu câu để diễn đạt sự không chắc chắn. Maybe + mệnh đề đầy đủ.</p>
+      <div class="example">➡ Maybe it will rain. / Maybe she is right.</div>
+      <br>
+      <h4>📌 would like to try ... from (cấu trúc)</h4>
+      <p><strong>would like to + V</strong> = muốn làm gì (lịch sự hơn "want to"). <strong>from + nơi chốn</strong> = xuất phát từ đâu.</p>
+      <div class="example">➡ I would like to try sushi from Japan. / She'd like to learn a dance from Brazil.</div>
+      <br>
+      <h4>📌 one of these cool games</h4>
+      <p><strong>one of these/those + danh từ số nhiều</strong> = một trong những...</p>
+      <div class="example">➡ one of these books / one of those students / one of my friends</div>
+    </div>
+  </div>
+
+  <!-- GAME 1: STATUES -->
+  <div class="card purple">
+    <div class="game-header">
+      <span class="game-flag">🗿</span>
+      <h3>Statues (Greece)</h3>
+      <button class="audio-btn" onclick="playAudio('part2/5.wav',this)">▶ Title</button>
+    </div>
+    <div class="passage-para">
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/6.wav',this)">▶</button>
+        One child is "it." She <span class="word-link" onclick="showDict('closes')">closes</span> her eyes and <span class="word-link" onclick="showDict('counts_to')">counts to</span> ten or more, while her friends <span class="word-link" onclick="showDict('run_around')">run around</span>.
+        <div class="vi-text">Một đứa trẻ là người "cầm đầu". Cô ấy nhắm mắt và đếm đến mười hoặc hơn, trong khi bạn bè chạy xung quanh.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/7.wav',this)">▶</button>
+        The child <span class="word-link" onclick="showDict('stop_counting')">stops counting</span> and <span class="word-link" onclick="showDict('yells')">yells</span> "Agalmata!" (statue). She <span class="word-link" onclick="showDict('opens')">opens</span> her eyes.
+        <div class="vi-text">Đứa trẻ dừng đếm và hét lên "Agalmata!" (tượng). Cô ấy mở mắt ra.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/8.wav',this)">▶</button>
+        <span class="word-link" onclick="showDict('all_freeze')">All the other children freeze</span>, <span class="word-link" onclick="showDict('taking_on_poses')">taking on poses that mimic</span> a famous <span class="word-link" onclick="showDict('statues')">statue</span>.
+        <div class="vi-text">Tất cả các trẻ khác đứng im như tượng, tạo các tư thế giống một bức tượng nổi tiếng.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/9.wav',this)">▶</button>
+        Any statue <span class="word-link" onclick="showDict('that_moves')">that moves</span> is <span class="word-link" onclick="showDict('out_of')">out of the game</span>.
+        <div class="vi-text">Bất kỳ "tượng" nào di chuyển là bị loại khỏi trò chơi.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/10.wav',this)">▶</button>
+        <span class="word-link" onclick="showDict('child_who')">The child who is "it"</span> can try to make them <span class="word-link" onclick="showDict('laugh')">laugh</span> or <span class="word-link" onclick="showDict('move')">move</span>.
+        <div class="vi-text">Đứa trẻ là người "cầm đầu" có thể cố làm cho họ cười hoặc chuyển động.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/11.wav',this)">▶</button>
+        <span class="word-link" onclick="showDict('last_statue')">The last statue</span> <span class="word-link" onclick="showDict('still_in')">still in</span> the game is "it" in <span class="word-link" onclick="showDict('next_round')">the next round</span>.
+        <div class="vi-text">Bức "tượng" cuối cùng còn lại trong trò chơi sẽ là người "cầm đầu" ở vòng tiếp theo.</div>
+      </div>
+      <div>
+        <button class="audio-btn" onclick="playAudio('part2/12.wav',this)">▶</button>
+        It's the <span class="word-link" onclick="showDict('funniest')">funniest</span> game you can <span class="word-link" onclick="showDict('imagine')">imagine</span>!
+        <div class="vi-text">Đây là trò chơi buồn cười nhất bạn có thể tưởng tượng!</div>
+      </div>
+    </div>
+    <button class="grammar-btn" onclick="toggleGrammar('g-statues')">🔍 Phân tích câu</button>
+    <div class="grammar-panel" id="g-statues">
+      <h4>📌 close / open / count / run around</h4>
+      <p><strong>close</strong> her eyes = nhắm mắt; <strong>open</strong> her eyes = mở mắt; <strong>count to</strong> ten = đếm đến 10; <strong>run around</strong> = chạy vòng quanh</p>
+      <div class="example">➡ He closes the door. / She opens the window. / Count to 20! / The kids run around the park.</div>
+      <br>
+      <h4>📌 while + mệnh đề (She counts... while her friends run around)</h4>
+      <p><strong>while</strong> = trong khi → nối 2 hành động xảy ra đồng thời</p>
+      <div class="example">➡ I listened while she talked. / He slept while it rained.</div>
+      <br>
+      <h4>📌 stops + V-ing (stops counting)</h4>
+      <p><strong>stop + V-ing</strong> = dừng làm gì đó</p>
+      <div class="example">➡ She stops running. / He stopped talking. / They stop playing.</div>
+      <br>
+      <h4>📌 All the other children freeze</h4>
+      <p><strong>freeze</strong> ở đây nghĩa là đứng im, không cử động (như bị đông cứng). <em>All the other</em> = tất cả những...khác.</p>
+      <div class="example">➡ All the other students listen. / Freeze! = Đứng im!</div>
+      <br>
+      <h4>📌 taking on poses that mimic a famous statue</h4>
+      <p>Đây là mệnh đề phân từ (participial phrase): <strong>taking on poses</strong> = tạo ra các tư thế; <strong>that mimic</strong> = mà bắt chước; <strong>mimic</strong> = bắt chước, mô phỏng</p>
+      <div class="example">➡ She stood up, taking a deep breath. / He ran away, shouting for help.</div>
+      <br>
+      <h4>📌 out of the game</h4>
+      <p><strong>out of</strong> = ra ngoài, bị loại khỏi</p>
+      <div class="example">➡ He's out of the race. / She's out of the competition. / I'm out of money.</div>
+      <br>
+      <h4>📌 The child who is "it"</h4>
+      <p><strong>who is "it"</strong> = mệnh đề quan hệ xác định người. "It" trong game = người bị chỉ định, người đi tìm/đuổi.</p>
+      <div class="example">➡ The boy who wins gets a prize. / The girl who runs fastest is the champion.</div>
+      <br>
+      <h4>📌 still in</h4>
+      <p><strong>still in</strong> = vẫn còn trong (cuộc chơi/cuộc thi)</p>
+      <div class="example">➡ Is she still in the competition? / He's still in the game.</div>
+      <br>
+      <h4>📌 It's the funniest game you can imagine! (2 động từ?)</h4>
+      <p>Câu có 2 động từ nhưng <strong>không cần liên từ</strong> vì "you can imagine" là <strong>mệnh đề quan hệ rút gọn</strong> (relative clause without "that"): <em>the funniest game (that) you can imagine</em></p>
+      <div class="example">➡ It's the best movie I've ever seen. / She's the nicest person you'll meet.</div>
+    </div>
+  </div>
+
+  <!-- GAME 2: CORRE -->
+  <div class="card orange">
+    <div class="game-header">
+      <span class="game-flag">🤸</span>
+      <h3>Corre, Corre, La Guaraca (Chile)</h3>
+      <button class="audio-btn" onclick="playAudio('part2/13.wav',this)">▶ Title</button>
+    </div>
+    <div class="passage-para">
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/14.wav',this)">▶</button>
+        Players <span class="word-link" onclick="showDict('sit_in')">sit in a circle</span>.
+        <div class="vi-text">Người chơi ngồi thành một vòng tròn.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/15.wav',this)">▶</button>
+        A child <span class="word-link" onclick="showDict('runs_outside')">runs around the outside of the circle</span>, <span class="word-link" onclick="showDict('holding')">holding</span> a <span class="word-link" onclick="showDict('handkerchief')">handkerchief</span>.
+        <div class="vi-text">Một đứa trẻ chạy vòng quanh bên ngoài vòng tròn, cầm một chiếc khăn tay.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/16.wav',this)">▶</button>
+        <span class="word-link" onclick="showDict('children_circle')">The children in the circle</span> sing a song. They must not <span class="word-link" onclick="showDict('look_behind')">look behind</span> them.
+        <div class="vi-text">Những đứa trẻ trong vòng tròn hát một bài hát. Chúng không được nhìn ra sau.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/17.wav',this)">▶</button>
+        <span class="word-link" onclick="showDict('the_runner')">The runner</span> <span class="word-link" onclick="showDict('drops_on')">drops</span> the handkerchief <span class="word-link" onclick="showDict('drops_on')">on a child's back</span> and runs.
+        <div class="vi-text">Người chạy thả chiếc khăn tay lên lưng một đứa trẻ rồi tiếp tục chạy.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/18.wav',this)">▶</button>
+        He tries to run <span class="word-link" onclick="showDict('whole_way')">the whole way</span> around the circle before <span class="word-link" onclick="showDict('child_sitting')">the child sitting</span> <span class="word-link" onclick="showDict('realizes')">realizes</span> the handkerchief is on <span class="word-link" onclick="showDict('her_back')">her back</span>.
+        <div class="vi-text">Anh ấy cố chạy hết một vòng quanh vòng tròn trước khi đứa trẻ ngồi nhận ra chiếc khăn đang ở trên lưng mình.</div>
+      </div>
+      <div>
+        <button class="audio-btn" onclick="playAudio('part2/19.wav',this)">▶</button>
+        If the runner <span class="word-link" onclick="showDict('succeeds')">succeeds</span>, the child with the handkerchief <span class="word-link" onclick="showDict('is_out')">is out</span>.
+        <div class="vi-text">Nếu người chạy thành công, đứa trẻ có chiếc khăn bị loại.</div>
+      </div>
+    </div>
+    <button class="grammar-btn" onclick="toggleGrammar('g-corre')">🔍 Phân tích câu</button>
+    <div class="grammar-panel" id="g-corre">
+      <h4>📌 sit in a circle</h4>
+      <p><strong>sit in a circle</strong> = ngồi thành vòng tròn. Cụm từ cố định hay dùng.</p>
+      <div class="example">➡ Stand in a circle. / Form a circle. / Sit in a line.</div>
+      <br>
+      <h4>📌 runs around the outside of the circle</h4>
+      <p><strong>the outside of the circle</strong> = phía ngoài vòng tròn. Phân biệt: inside = bên trong, outside = bên ngoài.</p>
+      <div class="example">➡ She sat outside of the group. / He ran around the outside of the building.</div>
+      <br>
+      <h4>📌 holding a handkerchief (cụm phân từ)</h4>
+      <p><strong>holding</strong> = đang cầm → cụm phân từ hiện tại bổ nghĩa cho chủ ngữ (người chạy). Cùng lúc chạy + cầm khăn.</p>
+      <div class="example">➡ She walked in, holding a book. / He sat there, smiling at me. / They left, waving goodbye.</div>
+      <br>
+      <h4>📌 a child's back / on her back</h4>
+      <p><strong>'s</strong> = sở hữu cách. <strong>on + bộ phận cơ thể</strong> = ở trên (lưng/vai/đầu...)</p>
+      <div class="example">➡ on his shoulder / on her head / on the child's back</div>
+      <br>
+      <h4>📌 the whole way around</h4>
+      <p><strong>the whole way</strong> = suốt cả quãng đường, hết toàn bộ</p>
+      <div class="example">➡ I walked the whole way home. / She cried the whole way through the movie.</div>
+      <br>
+      <h4>📌 the child sitting (danh từ + V-ing = danh từ đang làm gì)</h4>
+      <p><strong>N + V-ing</strong> = người/vật đang làm gì (rút gọn từ mệnh đề quan hệ: the child who is sitting)</p>
+      <div class="example">➡ the boy standing over there / the woman waiting outside</div>
+      <br>
+      <h4>📌 realizes (động từ)</h4>
+      <p><strong>realize</strong> = nhận ra, hiểu ra (không phải "thực hiện" - đừng nhầm với "realize a dream")</p>
+      <div class="example">➡ I realized I forgot my bag. / Did you realize the answer? / She didn't realize the danger.</div>
+      <br>
+      <h4>📌 is out / các ví dụ tương tự</h4>
+      <p><strong>be out</strong> = bị loại (trong trò chơi), không còn tham gia</p>
+      <div class="example">➡ You're out! / Three players are out. / The team is out of the tournament.</div>
+    </div>
+  </div>
+
+  <!-- GAME 3: SHADOWS -->
+  <div class="card teal">
+    <div class="game-header">
+      <span class="game-flag">🌑</span>
+      <h3>Shadows (Ireland)</h3>
+      <button class="audio-btn" onclick="playAudio('part2/20.wav',this)">▶ Title</button>
+    </div>
+    <div class="passage-para">
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/21.wav',this)">▶</button>
+        This is a popular game—on a <span class="word-link" onclick="showDict('sunny')">sunny</span> day!
+        <div class="vi-text">Đây là một trò chơi phổ biến—vào ngày trời nắng!</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/22.wav',this)">▶</button>
+        One child is <span class="word-link" onclick="showDict('the_chaser')">the chaser</span>.
+        <div class="vi-text">Một đứa trẻ là người đuổi bắt.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/23.wav',this)">▶</button>
+        The chaser must <span class="word-link" onclick="showDict('stand_on_shadow')">stand on</span> another child's <span class="word-link" onclick="showDict('shadow')">shadow</span> to <span class="word-link" onclick="showDict('catch')">catch</span> them.
+        <div class="vi-text">Người đuổi phải đứng lên bóng của đứa trẻ khác để bắt chúng.</div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button class="audio-btn" onclick="playAudio('part2/24.wav',this)">▶</button>
+        If you <span class="word-link" onclick="showDict('are_being_chased')">are being chased</span>, you <span class="word-link" onclick="showDict('can_be_safe')">can be safe</span> by running to a place <span class="word-link" onclick="showDict('out_of_sunlight')">out of the sunlight</span> where you have no shadow.
+        <div class="vi-text">Nếu bạn đang bị đuổi, bạn có thể an toàn bằng cách chạy đến nơi không có ánh nắng mặt trời, nơi bạn không có bóng.</div>
+      </div>
+    </div>
+    <button class="grammar-btn" onclick="toggleGrammar('g-shadows')">🔍 Phân tích câu</button>
+    <div class="grammar-panel" id="g-shadows">
+      <h4>📌 are being chased (bị động tiếp diễn)</h4>
+      <p><strong>be being + V3</strong> = đang bị... (bị động ở thì tiếp diễn)</p>
+      <div class="example">➡ The ball is being kicked. / I am being followed. / She is being watched.</div>
+      <br>
+      <h4>📌 can be safe</h4>
+      <p><strong>can + be + adj</strong> = có thể (trở nên) an toàn. <em>Safe</em> = an toàn.</p>
+      <div class="example">➡ You can be happy. / We can be strong. / She can be ready by 9am.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ PART 3 -->
+<div class="section" id="part3">
+  <div class="part-title">✅ Activity 3 – What Did You Learn?</div>
+  <div class="part-subtitle">Go back and complete Column 3 of the chart in Activity 1. Then check these sentences: True or False?</div>
+
+  <div class="notes-box" style="margin-bottom:16px;">
+    <h4>📝 Hướng dẫn</h4>
+    <ul>
+      <li>Đọc mỗi câu → Quyết định True (Đúng) hay False (Sai) dựa vào bài đọc ở Part 2.</li>
+      <li>Nhấn nút kết quả để xem bạn đúng bao nhiêu câu.</li>
+      <li>Đừng quên quay lại Activity 1 để điền Cột 3!</li>
+    </ul>
+  </div>
+
+  <div id="tf-list">
+    <!-- T/F items generated by JS -->
+  </div>
+
+  <button class="audio-btn" onclick="playAudio('part3/1.wav','Lesson 3 true or false activity')">▶ Audio Intro</button>
+  <br><br>
+  <button class="btn-show-result" onclick="checkTF()">🔍 Kiểm tra kết quả</button>
+  <button class="btn-reset" onclick="resetTF()">🔄 Làm lại</button>
+  <div class="result-panel" id="tf-result-panel">
+    <div class="score" id="tf-score">0/0</div>
+    <p id="tf-msg"></p>
+  </div>
+</div>
+
+<!-- ============================================================ PART 4 -->
+<div class="section" id="part4">
+  <div class="part-title">🔢 Activity 4 – Complete the Chart</div>
+  <div class="part-subtitle">Write the activities in the correct order for the game "Statues."</div>
+
+  <div class="notes-box" style="margin-bottom:16px;">
+    <h4>📝 Hướng dẫn</h4>
+    <ul>
+      
+      <li>The first child tries to make them laugh.<button class="audio-btn" onclick="playAudio('part4/1.wav',this)">▶</button></li>
+      <li>She calls out "Statue!"<button class="audio-btn" onclick="playAudio('part4/2.wav',this)">▶</button></li>
+      <li>A child who moves is out of the game.<button class="audio-btn" onclick="playAudio('part4/3.wav',this)">▶</button></li>
+      <li>The last player in the game becomes "it".<button class="audio-btn" onclick="playAudio('part4/4.wav',this)">▶</button></li>
+      <li>She starts counting.<button class="audio-btn" onclick="playAudio('part4/5.wav',this)">▶</button></li>
+      <li>Đọc các sự kiện → Điền vào các ô trống theo đúng thứ tự từ 1 đến 8.</li>
+      <li>Một số ô đã được điền sẵn để giúp bạn.</li>
+      <li>Nhấn "Kiểm tra" khi xong!</li>
+    </ul>
+  </div>
+
+  <table class="order-table">
+    <tr>
+      <th>Step</th>
+      <th>What happens?</th>
+      <th>▶ Audio</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td class="fixed-cell">One child closes her eyes.</td>
+      <td><button class="audio-btn" onclick="playAudio('part4/6.wav',this)">▶</button></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><input class="order-input" id="s2" placeholder="Type step 2 here..." data-answer="she starts counting"></td>
+      <td><button class="audio-btn" onclick="playAudio('part4/2.wav','She starts counting.')">▶</button></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td class="fixed-cell">Her friends run around.</td>
+      <td><button class="audio-btn" onclick="playAudio('part4/7.wav',this)">▶</button></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><input class="order-input" id="s4" placeholder="Type step 4 here..." data-answer="she calls out statue"></td>
+      <td><button class="audio-btn" onclick="playAudio('part4/4.wav','She calls out Statue!')">▶</button></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td class="fixed-cell">The children stand still like statues.</td>
+      <td><button class="audio-btn" onclick="playAudio('part4/8.wav',this)">▶</button></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><input class="order-input" id="s6" placeholder="Type step 6 here..." data-answer="the first child tries to make them laugh"></td>
+      <td><button class="audio-btn" onclick="playAudio('part4/6.wav','The first child tries to make them laugh.')">▶</button></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><input class="order-input" id="s7" placeholder="Type step 7 here..." data-answer="a child who moves is out of the game"></td>
+      <td><button class="audio-btn" onclick="playAudio('part4/7.wav','A child who moves is out of the game.')">▶</button></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><input class="order-input" id="s8" placeholder="Type step 8 here..." data-answer="the last player in the game becomes it"></td>
+      <td><button class="audio-btn" onclick="playAudio('part4/8.wav','The last player in the game becomes it.')">▶</button></td>
+    </tr>
+  </table>
+
+  <button class="check-btn" onclick="checkOrder()">✅ Kiểm tra thứ tự</button>
+  <button class="btn-reset" onclick="resetOrder()">🔄 Làm lại</button>
+  <div id="order-result"></div>
+</div>
+
+<!-- ============================================================ PART 5 -->
+<div class="section" id="part5">
+  <div class="part-title">🏷️ Activity 5 – Label the Pictures</div>
+  <div class="part-subtitle">Drag the word to the correct picture!</div>
+  <div class="vi-text" style="display:block;color:#9b59b6;font-size:0.9em;margin-bottom:12px;">Kéo từ đúng vào hình phù hợp!</div>
+
+  <div class="word-bank" id="word-bank">
+    <div class="draggable-word" draggable="true" id="dw-chaser" ondragstart="dragStart(event,'chaser')">chaser</div>
+    <div class="draggable-word" draggable="true" id="dw-handkerchief" ondragstart="dragStart(event,'handkerchief')">handkerchief</div>
+    <div class="draggable-word" draggable="true" id="dw-shadow" ondragstart="dragStart(event,'shadow')">shadow</div>
+    <div class="draggable-word" draggable="true" id="dw-statue" ondragstart="dragStart(event,'statue')">statue</div>
+  </div>
+
+  <div class="p5-container">
+
+  <div class="p5-picture" id="pic-chaser" ondragover="allowDrop(event)" ondrop="drop(event,'chaser')">
+    <img src="part5/1.jpg" class="p5-img" height="140px">
+    <div style="font-size:0.85em;color:#666;margin-bottom:6px;">So" </div>
+    <div style="font-size:0.85em;color:#666;margin-bottom:6px;">Someone who runs after others</div>
+    <div class="vi-text" style="display:none;font-size:0.8em;">Người đuổi bắt người khác</div>
+    <div class="p5-drop" id="drop-chaser">Drop here</div>
+  </div>
+
+  <div class="p5-picture" id="pic-handkerchief" ondragover="allowDrop(event)" ondrop="drop(event,'handkerchief')">
+    <img src="part5/2.jpg" class="p5-img"  height="140px">
+    <div style="font-size:0.85em;color:#666;margin-bottom:6px;">So" </div>
+    <div style="font-size:0.85em;color:#666;margin-bottom:6px;">A small square of cloth</div>
+    <div class="vi-text" style="display:none;font-size:0.8em;">Một miếng vải nhỏ hình vuông</div>
+    <div class="p5-drop" id="drop-handkerchief">Drop here</div>
+  </div>
+
+  <div class="p5-picture" id="pic-shadow" ondragover="allowDrop(event)" ondrop="drop(event,'shadow')">
+    <img src="part5/3.jpg" class="p5-img"  height="140px">
+    <div style="font-size:0.85em;color:#666;margin-bottom:6px;">So" </div>
+    <div style="font-size:0.85em;color:#666;margin-bottom:6px;">A dark shape on the ground made by sunlight</div>
+    <div class="vi-text" style="display:none;font-size:0.8em;">Hình tối trên mặt đất do ánh nắng tạo ra</div>
+    <div class="p5-drop" id="drop-shadow">Drop here</div>
+  </div>
+
+  <div class="p5-picture" id="pic-statue" ondragover="allowDrop(event)" ondrop="drop(event,'statue')">
+    <img src="part5/4.jpg" class="p5-img"  height="140px" >
+    <div style="font-size:0.85em;color:#666;margin-bottom:6px;">A model of a person, standing very still</div>
+    <div class="vi-text" style="display:none;font-size:0.8em;">Mô hình người, đứng rất yên</div>
+    <div class="p5-drop" id="drop-statue">Drop here</div>
+  </div>
+
+</div>
+  <button class="check-btn" onclick="checkLabels()">✅ Kiểm tra</button>
+  <button class="btn-reset" onclick="resetLabels()">🔄 Làm lại</button>
+  <div id="label-result" style="margin-top:10px;font-weight:700;font-size:0.95em;"></div>
+</div>
+
+<!-- ============================================================ PART 6 -->
+<div class="section" id="part6">
+  <div class="part-title">💬 Activity 6 – Ask and Answer</div>
+  <div class="part-subtitle">Work with a partner. Compare your answers. Use the hints to help you!</div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <button class="audio-btn" onclick="playAudio('part6/1.wav','Which game described in Activity 2 sounds the most fun? Why?')">▶</button>
+      1. Which game described in Activity 2 sounds the most fun? Why?
+    </div>
+    <div class="vi-text">Trò chơi nào được mô tả trong Bài 2 có vẻ vui nhất? Tại sao?</div>
+    <button class="hint-btn" onclick="toggleHint('hint1')">💡 Gợi ý / Hint</button>
+    <div class="hint-box" id="hint1">
+      <button class="audio-btn" onclick="playAudio('part6/2.wav','I think Statues sounds the most fun because everyone has to freeze and act like a statue. It is really funny!')">▶ Sample Answer</button>
+      <p><strong>Sample:</strong> "I think <em>Statues</em> sounds the most fun because everyone has to freeze and act like a statue. It's really funny!"</p>
+      <div class="vi-text" style="display:block;">Ví dụ: "Tôi nghĩ trò Statues vui nhất vì mọi người phải đứng im như tượng. Thật buồn cười!"</div>
+      <p style="margin-top:8px;font-size:0.88em;color:#888;"><strong>Structure:</strong> I think ___ sounds the most fun because ___.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <button class="audio-btn" onclick="playAudio('part6/3.wav','Do you have a favorite playground game? What is it? How do you play it?')">▶</button>
+      2. Do you have a favorite playground game? What is it? How do you play it?
+    </div>
+    <div class="vi-text">Bạn có trò chơi sân trường yêu thích không? Đó là gì? Bạn chơi như thế nào?</div>
+    <button class="hint-btn" onclick="toggleHint('hint2')">💡 Gợi ý / Hint</button>
+    <div class="hint-box" id="hint2">
+      <button class="audio-btn" onclick="playAudio('part6/4.wav','Yes, my favorite playground game is Tag. One person is it and tries to touch the other players. If you are tagged, you become it.')">▶ Sample Answer</button>
+      <p><strong>Sample:</strong> "Yes! My favorite game is <em>Tag</em>. One person is 'it' and tries to touch the other players. If you are tagged, you become 'it'."</p>
+      <div class="vi-text" style="display:block;">Ví dụ: "Có! Trò tôi thích nhất là đuổi bắt. Một người là 'it' và cố chạm vào người khác. Nếu bị chạm, bạn trở thành 'it'."</div>
+      <p style="margin-top:8px;font-size:0.88em;color:#888;"><strong>Structure:</strong> My favorite game is ___. First, ___. Then, ___. If ___, you ___.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DICTIONARY OVERLAY -->
+<div id="dict-overlay" onclick="closeDict(event)">
+  <div id="dict-box">
+    <button class="dict-close" onclick="closeDict()">✕</button>
+    <img id="dict-img" class="dict-img" src="" alt="">
+    <h3 id="dict-word">—</h3>
+    <span class="dict-pos" id="dict-pos">noun</span>
+    <div class="dict-ipa" id="dict-ipa">/—/</div>
+    <div class="dict-vi" id="dict-vi">—</div>
+    <button class="audio-btn" id="dict-audio-btn" >▶ Nghe</button>
+    <div id="dict-extra" style="font-size:0.85em;color:#666;margin-top:8px;"></div>
+  </div>
+</div>
+
+<script>
+// ─── VI GLOBAL TOGGLE ───────────────────────────────────────
+var viOn = false;
+function toggleViGlobal(on){
+  viOn = on;
+  document.body.classList.toggle('show-vi', on);
+  // also toggle p5 vi texts
+  document.querySelectorAll('.vi-text').forEach(el => {
+    if(on) el.style.display = 'block';
+    else el.style.display = 'none';
+  });
+}
+
+// ─── NAVIGATION ─────────────────────────────────────────────
+function showPart(n, el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ─── AUDIO ──────────────────────────────────────────────────
+// function playAudio(file, text){
+//   if(!text) return;
+//   const u = new SpeechSynthesisUtterance(text);
+//   u.lang = 'en-US'; u.rate = 0.85;
+//   window.speechSynthesis.cancel();
+//   window.speechSynthesis.speak(u);
+// }
+let currentAudio = null;
+let currentBtn = null;
+function playAudio(src, btn) {
+  // Stop current
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    if (currentBtn) currentBtn.classList.remove('playing');
+  }
+
+  // If same button → stop
+  if (currentBtn === btn) {
+    currentAudio = null;
+    currentBtn = null;
+    return;
+  }
+
+  const audio = new Audio(src);
+  audio.onerror = () => {
+    // fallback to TTS if file not found
+    const text = btn.closest('.dialogue-line, .fill-item')?.querySelector('.line-en, .fill-sentence')?.textContent;
+    if (text) speakEnglish(text);
+    btn.classList.remove('playing');
+    currentBtn = null;
+  };
+  audio.onended = () => {
+    btn.classList.remove('playing');
+    if (currentBtn === btn) currentBtn = null;
+  };
+
+  btn.classList.add('playing');
+  currentAudio = audio;
+  currentBtn = btn;
+  audio.play().catch(() => {
+    // TTS fallback
+    const text = btn.closest('.dialogue-line, .fill-item')?.querySelector('.line-en, .fill-sentence')?.textContent?.replace(/\?\?\?/g, '');
+    if (text) speakEnglish(text);
+    btn.classList.remove('playing');
+    currentBtn = null;
+  });
+}
+var dictAudioText = '';
+function playDictAudio(){
+  var w = document.getElementById('dict-word').textContent;
+  var u = new SpeechSynthesisUtterance(w);
+  u.lang = 'en-US'; u.rate = 0.8;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ─── GRAMMAR TOGGLE ─────────────────────────────────────────
+function toggleGrammar(id){
+  var el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// ─── DICTIONARY DATA ─────────────────────────────────────────
+var dict = {
+  favorite: {word:'favorite', pos:'adjective', ipa:'/ˈfeɪvərɪt/', vi:'yêu thích nhất', extra:'Thứ bạn thích hơn tất cả. Ví dụ: my favorite color = màu yêu thích của tôi',audio:'partD/1.wav'},
+  playground: {word:'playground', pos:'noun', ipa:'/ˈpleɪɡraʊnd/', vi:'sân chơi / sân trường', extra:'Nơi trẻ em chơi. Ví dụ: school playground = sân trường',audio:'partD/2.wav'},
+  games: {word:'games', pos:'noun', ipa:'/ɡeɪmz/', vi:'trò chơi (số nhiều)', extra:'Ví dụ: playground games, board games, video games',audio:'partD/3.wav'},
+  which: {word:'which', pos:'question word', ipa:'/wɪtʃ/', vi:'cái nào / cái gì', extra:'Dùng để hỏi lựa chọn. Which do you like? = Bạn thích cái nào?',audio:'partD/4.wav'},
+  maybe: {word:'maybe', pos:'adverb', ipa:'/ˈmeɪbiː/', vi:'có lẽ / có thể', extra:'Đặt đầu câu. Maybe it will rain. = Có lẽ trời sẽ mưa.',audio:'partD/5.wav'},
+  one_of_these: {word:'one of these', pos:'phrase', ipa:'/wʌn əv ðiːz/', vi:'một trong những cái này', extra:'one of these books = một trong những quyển sách này',audio:'partD/6.wav'},
+  cool_games: {word:'cool games', pos:'phrase', ipa:'/kuːl ɡeɪmz/', vi:'những trò chơi thú vị / tuyệt', extra:'cool = tuyệt vời, thú vị (tiếng lóng phổ biến)',audio:'partD/7.wav'},
+  from: {word:'from', pos:'preposition', ipa:'/frɒm/', vi:'từ / đến từ', extra:'games from around the world = trò chơi từ khắp thế giới',audio:'partD/8.wav'},
+  statues: {word:'statues', pos:'noun', ipa:'/ˈstætʃuːz/', vi:'các bức tượng', extra:'statue = tượng (số ít). Ví dụ: the Statue of Liberty',audio:'partD/9.wav'},
+  greece: {word:'Greece', pos:'proper noun', ipa:'/ɡriːs/', vi:'Hy Lạp', extra:'Quốc gia ở Nam Âu, nổi tiếng với các công trình cổ đại',audio:'partD/10.wav'},
+  closes: {word:'closes', pos:'verb', ipa:'/ˈkloʊzɪz/', vi:'nhắm / đóng (mắt/cửa)', extra:'close her eyes = nhắm mắt. Ngược lại: open = mở',audio:'partD/11.wav'},
+  counts_to: {word:'counts to', pos:'verb phrase', ipa:'/kaʊnts tuː/', vi:'đếm đến', extra:'count to 10 = đếm đến 10. Count down = đếm ngược',audio:'partD/12.wav'},
+  run_around: {word:'run around', pos:'phrasal verb', ipa:'/rʌn əˈraʊnd/', vi:'chạy vòng quanh', extra:'The kids run around = bọn trẻ chạy lung tung',audio:'partD/13.wav'},
+  stop_counting: {word:'stops counting', pos:'verb phrase', ipa:'/stɒps ˈkaʊntɪŋ/', vi:'dừng đếm', extra:'stop + V-ing = dừng làm gì. stop eating / stop running',audio:'partD/14.wav'},
+  yells: {word:'yells', pos:'verb', ipa:'/jɛlz/', vi:'hét lên / la to', extra:'yell = hét to. She yells "Fire!" = Cô ấy hét "Cháy!"',audio:'partD/15.wav'},
+  opens: {word:'opens', pos:'verb', ipa:'/ˈoʊpənz/', vi:'mở (mắt / cửa)', extra:'open her eyes = mở mắt. Open the door = mở cửa',audio:'partD/16.wav'},
+  all_freeze: {word:'all ... freeze', pos:'verb phrase', ipa:'/ɔːl friːz/', vi:'tất cả đứng im như tượng', extra:'freeze = đứng im, không cử động (như bị đông lạnh)',audio:'partD/17.wav'},
+  taking_on_poses: {word:'taking on poses that mimic', pos:'phrase', ipa:'/ˈteɪkɪŋ ɒn poʊzɪz/', vi:'tạo tư thế giống (bắt chước)', extra:'mimic = bắt chước, mô phỏng. pose = tư thế, dáng đứng',audio:'partD/18.wav'},
+  that_moves: {word:'that moves', pos:'relative clause', ipa:'/ðæt muːvz/', vi:'cái/người di chuyển', extra:'that = đại từ quan hệ thay cho danh từ trước đó',audio:'partD/19.wav'},
+  out_of: {word:'out of the game', pos:'phrase', ipa:'/aʊt əv ðə ɡeɪm/', vi:'bị loại khỏi trò chơi', extra:'out of = ra khỏi, bị loại. out of money = hết tiền',audio:'partD/20.wav'},
+  child_who: {word:'the child who is "it"', pos:'phrase', ipa:'/tʃaɪld huː/', vi:'đứa trẻ là người "cầm đầu"', extra:'"it" trong game = người bị chọn để đi tìm/đuổi',audio:'partD/21.wav'},
+  laugh: {word:'laugh', pos:'verb', ipa:'/lɑːf/', vi:'cười (thành tiếng)', extra:'make them laugh = làm cho họ cười. laugh at = cười nhạo',audio:'partD/22.wav'},
+  move: {word:'move', pos:'verb', ipa:'/muːv/', vi:'di chuyển / cử động', extra:'make them move = khiến họ chuyển động',audio:'partD/23.wav'},
+  last_statue: {word:'the last statue', pos:'phrase', ipa:'/ðə lɑːst ˈstætʃuː/', vi:'bức tượng cuối cùng (còn lại)', extra:'last = cuối cùng. the last one = cái/người cuối cùng',audio:'partD/24.wav'},
+  still_in: {word:'still in', pos:'phrase', ipa:'/stɪl ɪn/', vi:'vẫn còn trong (cuộc chơi)', extra:'still = vẫn còn. Are you still here? = Bạn vẫn ở đây chứ?',audio:'partD/25.wav'},
+  next_round: {word:'the next round', pos:'noun phrase', ipa:'/ðə nɛkst raʊnd/', vi:'vòng tiếp theo', extra:'round = vòng (trong trò chơi/trận đấu). next round = vòng sau',audio:'partD/26.wav'},
+  funniest: {word:'funniest', pos:'adjective (superlative)', ipa:'/ˈfʌniɪst/', vi:'buồn cười nhất', extra:'funny → funnier → funniest. the funniest movie = bộ phim hài nhất',audio:'partD/27.wav'},
+  imagine: {word:'imagine', pos:'verb', ipa:'/ɪˈmædʒɪn/', vi:'tưởng tượng', extra:'I can\'t imagine! = Tôi không thể tưởng tượng được! Imagine + V-ing',audio:'partD/28.wav'},
+  sit_in: {word:'sit in a circle', pos:'phrase', ipa:'/sɪt ɪn ə ˈsɜːkl/', vi:'ngồi thành vòng tròn', extra:'stand in a line = đứng thành hàng; sit in a circle = ngồi thành vòng tròn',audio:'partD/29.wav'},
+  runs_outside: {word:'runs around the outside', pos:'phrase', ipa:'/rʌnz əˈraʊnd ðə ˈaʊtsaɪd/', vi:'chạy vòng quanh phía bên ngoài', extra:'inside = bên trong; outside = bên ngoài',audio:'partD/30.wav'},
+  holding: {word:'holding', pos:'verb (participle)', ipa:'/ˈhoʊldɪŋ/', vi:'đang cầm / nắm giữ', extra:'holding a book = cầm quyển sách. Hold = cầm',audio:'partD/31.wav'},
+  handkerchief: {word:'handkerchief', pos:'noun', ipa:'/ˈhæŋkətʃɪf/', vi:'khăn tay', extra:'A small square cloth used to wipe. Khăn tay nhỏ để lau',audio:'partD/32.wav'},
+  children_circle: {word:'the children in the circle', pos:'noun phrase', ipa:'', vi:'những đứa trẻ trong vòng tròn', extra:'in the circle = ở bên trong vòng tròn',audio:'partD/33.wav'},
+  look_behind: {word:'look behind', pos:'phrasal verb', ipa:'/lʊk bɪˈhaɪnd/', vi:'nhìn ra sau lưng', extra:'look behind = quay lại nhìn. Don\'t look behind! = Đừng nhìn lại!',audio:'partD/34.wav'},
+  the_runner: {word:'the runner', pos:'noun', ipa:'/ðə ˈrʌnər/', vi:'người chạy', extra:'runner = người chạy. The runner in this game = người đang chạy vòng quanh',audio:'partD/35.wav'},
+  drops_on: {word:'drops on a child\'s back', pos:'phrase', ipa:'/drɒps ɒn/', vi:'thả xuống lưng đứa trẻ', extra:'drop = thả, để rơi xuống. Drop the ball = thả quả bóng',audio:'partD/36.wav'},
+  whole_way: {word:'the whole way', pos:'phrase', ipa:'/ðə hoʊl weɪ/', vi:'suốt cả đoạn đường', extra:'whole = toàn bộ, cả. the whole class = cả lớp',audio:'partD/37.wav'},
+  child_sitting: {word:'the child sitting', pos:'noun phrase', ipa:'/tʃaɪld ˈsɪtɪŋ/', vi:'đứa trẻ đang ngồi', extra:'N + V-ing = người/vật đang làm gì. the girl standing = cô gái đang đứng',audio:'partD/38.wav'},
+  realizes: {word:'realizes', pos:'verb', ipa:'/ˈriːəlaɪzɪz/', vi:'nhận ra / hiểu ra', extra:'realize = nhận ra sự thật. I realized I was wrong. = Tôi nhận ra mình sai.',audio:'partD/39.wav'},
+  her_back: {word:'her back', pos:'noun phrase', ipa:'/hɜː bæk/', vi:'lưng của cô ấy', extra:'back = lưng. on her back = ở trên lưng cô ấy',audio:'partD/40.wav'},
+  succeeds: {word:'succeeds', pos:'verb', ipa:'/səkˈsiːdz/', vi:'thành công / làm được', extra:'succeed = thành công. If he succeeds... = Nếu anh ấy thành công...',audio:'partD/41.wav'},
+  is_out: {word:'is out', pos:'phrase', ipa:'/ɪz aʊt/', vi:'bị loại', extra:'out = bị loại (khỏi trò chơi). You\'re out! = Bạn bị loại!',audio:'partD/42.wav'},
+  sunny: {word:'sunny', pos:'adjective', ipa:'/ˈsʌni/', vi:'trời nắng', extra:'a sunny day = ngày nắng đẹp. It\'s sunny today. = Hôm nay trời nắng.',audio:'partD/43.wav'},
+  the_chaser: {word:'the chaser', pos:'noun', ipa:'/ðə ˈtʃeɪsər/', vi:'người đuổi bắt', extra:'chase = đuổi theo. chaser = người đuổi. police chaser = cảnh sát đuổi theo',audio:'partD/44.wav'},
+  stand_on_shadow: {word:'stand on', pos:'phrasal verb', ipa:'/stænd ɒn/', vi:'đứng lên / đứng vào', extra:'stand on the shadow = đứng lên bóng. stand on a chair = đứng lên ghế',audio:'partD/45.wav'},
+  shadow: {word:'shadow', pos:'noun', ipa:'/ˈʃædoʊ/', vi:'bóng (đổ xuống đất)', extra:'Shadow = bóng tối do vật cản ánh sáng. My shadow is long in the evening.',audio:'partD/46.wav'},
+  catch: {word:'catch', pos:'verb', ipa:'/kætʃ/', vi:'bắt / bắt được', extra:'catch a ball = bắt bóng. catch a thief = bắt tên trộm. Past: caught',audio:'partD/47.wav'},
+  are_being_chased: {word:'are being chased', pos:'passive continuous', ipa:'/ɑːr ˈbiːɪŋ tʃeɪst/', vi:'đang bị đuổi bắt', extra:'Bị động tiếp diễn: be + being + V3. The dog is being chased. = Con chó đang bị đuổi.',audio:'partD/48.wav'},
+  can_be_safe: {word:'can be safe', pos:'phrase', ipa:'/kæn biː seɪf/', vi:'có thể an toàn', extra:'safe = an toàn. You can be safe here. = Bạn có thể an toàn ở đây.',audio:'partD/49.wav'},
+  out_of_sunlight: {word:'out of the sunlight', pos:'phrase', ipa:'/aʊt əv ðə ˈsʌnlaɪt/', vi:'ra ngoài ánh nắng mặt trời', extra:'sunlight = ánh nắng. out of sunlight = nơi không có nắng',audio:'partD/50.wav'},
+};
+
+var currentDictAudio = '';
+function showDict(key){
+  var d = dict[key];
+  if(!d) return;
+  document.getElementById('dict-word').textContent = d.word;
+  document.getElementById('dict-pos').textContent = d.pos;
+  document.getElementById('dict-ipa').textContent = d.ipa;
+  document.getElementById('dict-vi').textContent = d.vi;
+  document.getElementById('dict-extra').textContent = d.extra || '';
+  var imgEl = document.getElementById('dict-img');
+  if(d.img){imgEl.src='partD/'+d.img;imgEl.style.display='block';}
+  else imgEl.style.display='none';
+  currentDictAudio = d.word;
+  document.getElementById('dict-overlay').classList.add('show');
+   const btn = document.getElementById('dict-audio-btn');
+  btn.onclick = () => playAudio(d.audio, btn);
+}
+function closeDict(e){
+  if(!e || e.target === document.getElementById('dict-overlay'))
+    document.getElementById('dict-overlay').classList.remove('show');
+}
+
+// ─── PART 3 TRUE/FALSE ───────────────────────────────────────
+var tfData = [
+  {audio:'part3/1.wav', sent:'In the game "Statues," the child who is "it" opens her eyes first, then counts.', correct:false, vi:'Trong trò Statues, đứa trẻ là "it" mở mắt trước rồi mới đếm.', note:'"She closes her eyes and counts" — nhắm mắt trước, rồi mới đếm.'},
+  {audio:'part3/2.wav', sent:'In "Statues," children must stand still and not move when they hear "Agalmata!"', correct:true, vi:'Trong Statues, trẻ phải đứng im khi nghe "Agalmata!"', note:'Đúng — "All the other children freeze."'},
+  {audio:'part3/3.wav', sent:'In "Corre, Corre, La Guaraca," the children in the circle may look behind them.', correct:false, vi:'Trong Corre La Guaraca, các em ngồi trong vòng được nhìn ra sau.', note:'"They must not look behind them." — không được nhìn lại.'},
+  {audio:'part3/4.wav', sent:'The runner in "Corre, Corre, La Guaraca" drops a handkerchief on a child\'s back.', correct:true, vi:'Người chạy thả khăn tay lên lưng một đứa trẻ.', note:'Đúng — "The runner drops the handkerchief on a child\'s back."'},
+  {audio:'part3/5.wav', sent:'"Shadows" can be played on a rainy day.', correct:false, vi:'Trò Shadows có thể chơi vào ngày mưa.', note:'"This is a popular game — on a sunny day!" — cần có nắng.'},
+  {audio:'part3/6.wav', sent:'In "Shadows," the chaser must step on another child\'s shadow to catch them.', correct:true, vi:'Người đuổi phải đứng lên bóng của người khác.', note:'Đúng — "The chaser must stand on another child\'s shadow."'},
+  {audio:'part3/7.wav', sent:'In "Shadows," you can be safe by running into sunlight.', correct:false, vi:'Trong Shadows, bạn an toàn khi chạy ra nơi có nắng.', note:'"by running to a place out of the sunlight" — phải tránh nắng, không phải chạy vào nắng!'},
+  {audio:'part3/8.wav', sent:'"Corre, Corre, La Guaraca" is from Chile.', correct:true, vi:'Corre La Guaraca xuất phát từ Chile.', note:'Đúng — tiêu đề ghi rõ (Chile).'},
+];
+
+var tfAnswers = {};
+function buildTF(){
+  var html = '';
+  tfData.forEach(function(item,i){
+    html += '<div class="tf-item">';
+    html += '<div class="tf-sentence">';
+    html += '<button class="audio-btn" onclick="playAudio(\''+item.audio+'\',this)" style="margin-right:6px;">▶</button>';
+    html += (i+1)+'. '+item.sent;
+    html += '<div class="vi-text">'+item.vi+'</div>';
+    html += '</div>';
+    html += '<div class="tf-btns">';
+    html += '<button class="tf-btn true-btn" id="t'+i+'_T" onclick="selectTF('+i+',true)">✓ True</button>';
+    html += '<button class="tf-btn false-btn" id="t'+i+'_F" onclick="selectTF('+i+',false)">✗ False</button>';
+    html += '</div>';
+    html += '<div class="tf-result" id="tf-res'+i+'"></div>';
+    html += '</div>';
+  });
+  document.getElementById('tf-list').innerHTML = html;
+}
+function selectTF(i, val){
+  tfAnswers[i] = val;
+  document.getElementById('t'+i+'_T').className = 'tf-btn true-btn' + (val===true?' selected-true':'');
+  document.getElementById('t'+i+'_F').className = 'tf-btn false-btn' + (val===false?' selected-false':'');
+}
+function checkTF(){
+  var score = 0;
+  tfData.forEach(function(item,i){
+    var res = document.getElementById('tf-res'+i);
+    if(tfAnswers[i] === undefined){ res.style.display='none'; return; }
+    res.style.display = 'block';
+    if(tfAnswers[i] === item.correct){
+      score++;
+      res.className = 'tf-result correct';
+      res.textContent = '✅ Correct! '+item.note;
+    } else {
+      res.className = 'tf-result wrong';
+      res.textContent = '❌ Wrong. Answer: '+(item.correct?'True':'False')+'. '+item.note;
+    }
+  });
+  var panel = document.getElementById('tf-result-panel');
+  panel.classList.add('show');
+  document.getElementById('tf-score').textContent = score+'/'+tfData.length;
+  var msgs = ['Keep trying! 💪','Good effort! 👍','Well done! 😊','Great job! 🌟','Perfect! 🏆'];
+  document.getElementById('tf-msg').textContent = msgs[Math.min(Math.floor(score/(tfData.length)*5),4)];
+}
+function resetTF(){
+  tfAnswers = {};
+  tfData.forEach(function(item,i){
+    document.getElementById('t'+i+'_T').className = 'tf-btn true-btn';
+    document.getElementById('t'+i+'_F').className = 'tf-btn false-btn';
+    document.getElementById('tf-res'+i).style.display='none';
+  });
+  document.getElementById('tf-result-panel').classList.remove('show');
+}
+buildTF();
+
+// ─── PART 4 ORDER ────────────────────────────────────────────
+function normalize(s){ return s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim(); }
+function checkOrder(){
+  var answers = {
+    s2: 'she starts counting',
+    s4: 'she calls out statue',
+    s6: 'the first child tries to make them laugh',
+    s7: 'a child who moves is out of the game',
+    s8: 'the last player in the game becomes it'
+  };
+  var correct = 0, total = Object.keys(answers).length;
+  Object.keys(answers).forEach(function(id){
+    var inp = document.getElementById(id);
+    var val = normalize(inp.value);
+    var ans = normalize(answers[id]);
+    if(val === ans || val.includes(ans) || ans.includes(val)){
+      inp.className = 'order-input correct'; correct++;
+    } else {
+      inp.className = 'order-input wrong';
+    }
+  });
+  var res = document.getElementById('order-result');
+  res.style.display = 'block';
+  if(correct === total){
+    res.style.background = '#f0fff4'; res.style.color = '#27ae60'; res.style.borderRadius='10px'; res.style.padding='10px';
+    res.textContent = '🏆 Perfect! All '+total+'/'+total+' correct!';
+  } else {
+    res.style.background = '#fff5f5'; res.style.color = '#e74c3c'; res.style.borderRadius='10px'; res.style.padding='10px';
+    res.textContent = '📝 '+correct+'/'+total+' correct. Check the red ones and try again!';
+  }
+}
+function resetOrder(){
+  ['s2','s4','s6','s7','s8'].forEach(function(id){
+    var inp = document.getElementById(id);
+    inp.value = ''; inp.className = 'order-input';
+  });
+  var res = document.getElementById('order-result');
+  res.style.display = 'none';
+}
+
+// ─── PART 5 DRAG & DROP ──────────────────────────────────────
+var draggedWord = '';
+var dropState = {};
+function dragStart(e, word){ draggedWord = word; }
+function allowDrop(e){ e.preventDefault(); }
+function drop(e, pictureKey){
+  e.preventDefault();
+  var dropEl = document.getElementById('drop-'+pictureKey);
+  var wordEl = document.getElementById('dw-'+draggedWord);
+  // Remove previous word from this slot if any
+  if(dropState[pictureKey]){
+    document.getElementById('dw-'+dropState[pictureKey]).classList.remove('used');
+  }
+  dropState[pictureKey] = draggedWord;
+  wordEl.classList.add('used');
+  dropEl.textContent = draggedWord;
+  dropEl.className = 'p5-drop has-label';
+  document.getElementById('pic-'+pictureKey).className = 'p5-picture';
+  document.getElementById('label-result').textContent = '';
+}
+function checkLabels(){
+  var correct = {chaser:'chaser', handkerchief:'handkerchief', shadow:'shadow', statue:'statue'};
+  var score = 0;
+  Object.keys(correct).forEach(function(k){
+    var pic = document.getElementById('pic-'+k);
+    if(dropState[k] === correct[k]){ score++; pic.className = 'p5-picture correct'; }
+    else if(dropState[k]) pic.className = 'p5-picture wrong';
+  });
+  var res = document.getElementById('label-result');
+  if(score === 4) res.innerHTML = '<span style="color:#27ae60;">🏆 Perfect! All 4 correct!</span>';
+  else res.innerHTML = '<span style="color:#e74c3c;">'+score+'/4 correct. Try again!</span>';
+}
+function resetLabels(){
+  ['chaser','handkerchief','shadow','statue'].forEach(function(k){
+    document.getElementById('drop-'+k).textContent = 'Drop here';
+    document.getElementById('drop-'+k).className = 'p5-drop';
+    document.getElementById('pic-'+k).className = 'p5-picture';
+    if(dropState[k]) document.getElementById('dw-'+dropState[k]).classList.remove('used');
+  });
+  dropState = {};
+  document.getElementById('label-result').textContent = '';
+}
+
+// ─── PART 6 HINTS ────────────────────────────────────────────
+function toggleHint(id){
+  var el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+</script>
+</body>
+</html>
